@@ -2,7 +2,7 @@
   const header = document.getElementById('site-header');
   const menu = document.getElementById('site-menu');
   const toggle = menu.querySelector('summary');
-  const desktop = window.matchMedia('(min-width: 1024px)');
+  const desktop = window.matchMedia('(min-width: 768px), (min-width: 600px) and (hover: hover) and (pointer: fine)');
   // Reveal the header after scrolling has stopped for this long.
   const idleDelay = 300;
   let idleTimer;

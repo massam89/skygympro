@@ -180,7 +180,7 @@ header.is-hidden {
   outline-offset: -3px;
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 768px), (min-width: 600px) and (hover: hover) and (pointer: fine) {
   .menu {
     display: none;
   }
@@ -194,13 +194,25 @@ header.is-hidden {
   }
 
   .desktop-nav .nav {
-    padding: 8px 7px;
+    padding: 6px 7px;
     font-size: .86rem;
     white-space: nowrap;
   }
 
   .brand {
     flex: none;
+  }
+}
+
+@media (max-width: 1023px) and (min-width: 600px) {
+  .header-inner {
+    gap: 14px;
+    padding-block: 8px;
+  }
+
+  .desktop-nav .nav {
+    font-size: .82rem;
+    padding: 5px 6px;
   }
 }
 
