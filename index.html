@@ -3,19 +3,85 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="وب‌سایت رسمی اسکای جیم (Sky Gym)؛ مجموعه ورزشی و تناسب اندام.">
+  <!-- Search metadata: keep the title, description and structured data in sync. -->
+  <title>باشگاه ورزشی اسکای جیم | فانکشنال، فایت و حرکات اصلاحی</title>
+  <meta name="description" content="باشگاه ورزشی اسکای جیم (Sky Gym)؛ با خدمات تمرینات فانکشنال، فایت و ورزش‌های رزمی، حرکات اصلاحی و تمرینات انعطاف‌پذیری آشنا شوید.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#082759">
-  <title>اسکای جیم | Sky Gym</title>
   <link rel="canonical" href="https://skygympro.com/">
   <link rel="icon" href="img/sky-gym-logo.webp" type="image/webp">
+
+  <!-- Social sharing previews -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fa_IR">
-  <meta property="og:title" content="اسکای جیم | Sky Gym">
-  <meta property="og:description" content="وب‌سایت رسمی مجموعه ورزشی اسکای جیم">
+  <meta property="og:site_name" content="اسکای جیم">
+  <meta property="og:title" content="باشگاه ورزشی اسکای جیم | فانکشنال، فایت و حرکات اصلاحی">
+  <meta property="og:description" content="باشگاه ورزشی اسکای جیم (Sky Gym)؛ با خدمات تمرینات فانکشنال، فایت و ورزش‌های رزمی، حرکات اصلاحی و تمرینات انعطاف‌پذیری آشنا شوید.">
   <meta property="og:url" content="https://skygympro.com/">
   <meta property="og:image" content="https://skygympro.com/img/sky-gym-logo.webp">
+  <meta property="og:image:alt" content="نشان باشگاه ورزشی اسکای جیم">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="باشگاه ورزشی اسکای جیم | فانکشنال، فایت و حرکات اصلاحی">
+  <meta name="twitter:description" content="باشگاه ورزشی اسکای جیم (Sky Gym)؛ با خدمات تمرینات فانکشنال، فایت و ورزش‌های رزمی، حرکات اصلاحی و تمرینات انعطاف‌پذیری آشنا شوید.">
+  <meta name="twitter:image" content="https://skygympro.com/img/sky-gym-logo.webp">
+  <meta name="twitter:image:alt" content="نشان باشگاه ورزشی اسکای جیم">
+
+  <!-- Structured data: add verified business address, phone and hours when supplied. -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://skygympro.com/#organization",
+          "name": "اسکای جیم",
+          "alternateName": [
+            "Sky Gym",
+            "Sky Gym Pro"
+          ],
+          "url": "https://skygympro.com/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://skygympro.com/img/sky-gym-logo.webp"
+          },
+          "description": "باشگاه ورزشی اسکای جیم (Sky Gym)؛ با خدمات تمرینات فانکشنال، فایت و ورزش‌های رزمی، حرکات اصلاحی و تمرینات انعطاف‌پذیری آشنا شوید."
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://skygympro.com/#website",
+          "url": "https://skygympro.com/",
+          "name": "اسکای جیم",
+          "alternateName": [
+            "Sky Gym",
+            "Sky Gym Pro"
+          ],
+          "inLanguage": "fa",
+          "publisher": {
+            "@id": "https://skygympro.com/#organization"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://skygympro.com/#webpage",
+          "url": "https://skygympro.com/",
+          "name": "باشگاه ورزشی اسکای جیم | فانکشنال، فایت و حرکات اصلاحی",
+          "description": "باشگاه ورزشی اسکای جیم (Sky Gym)؛ با خدمات تمرینات فانکشنال، فایت و ورزش‌های رزمی، حرکات اصلاحی و تمرینات انعطاف‌پذیری آشنا شوید.",
+          "inLanguage": "fa",
+          "isPartOf": {
+            "@id": "https://skygympro.com/#website"
+          },
+          "about": {
+            "@id": "https://skygympro.com/#organization"
+          }
+        }
+      ]
+    }
+  </script>
+
+  <!-- Preload the hero photograph used by the local stylesheet. -->
+  <link rel="preload" as="image" href="img/hero-bg.jpg" fetchpriority="high">
   <!-- Local stylesheet: no external CDN dependencies. -->
-  <link rel="stylesheet" href="css/skygym.css?v=3">
+  <link rel="stylesheet" href="css/skygym.css?v=4">
   <script src="js/skygym.js?v=2" defer></script>
 </head>
 <body id="top">
@@ -58,12 +124,13 @@
     <section class="intro" id="about" aria-labelledby="about-title">
       <div class="wrap intro-inner">
         <img src="img/sky-gym-logo.webp" width="96" height="96" alt="نشان اسکای جیم" loading="lazy" decoding="async">
-        <div><h2 id="about-title">درباره اسکای جیم</h2><p>به وب‌سایت مجموعه ورزشی اسکای جیم خوش آمدید.</p></div>
+        <div><h2 id="about-title">درباره اسکای جیم</h2><p>اسکای جیم (Sky Gym) مجموعه ورزشی و تناسب اندام با چهار زمینه تمرینی فانکشنال، فایت، حرکات اصلاحی و انعطاف‌پذیری است.</p></div>
       </div>
     </section>
     <section class="section-shell" id="services" aria-labelledby="services-title">
       <div class="wrap">
-        <h2 id="services-title">خدمات</h2>
+        <h2 id="services-title">خدمات ورزشی</h2>
+        <p class="section-description">تمرینات عملکردی (Functional)، ورزش‌های رزمی (Fight)، حرکات اصلاحی و تمرینات کششی برای انعطاف‌پذیری؛ با زمینه‌های تمرینی اسکای جیم آشنا شوید.</p>
         <!-- Replace the sample photographs with official service photos when available. -->
         <div class="service-grid">
           <article class="service-card">
