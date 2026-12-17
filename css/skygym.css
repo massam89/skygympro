@@ -445,3 +445,44 @@ footer {
     transition: none;
   }
 }
+
+/* Club details, schedule and contact actions */
+.contact-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  margin-top: 20px;
+  padding: 10px 24px;
+  border-radius: 8px;
+  background: #dbe8ff;
+  color: #082759;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background .2s ease;
+}
+.contact-button:hover { background: #fff; }
+.info-grid, .credential-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+.info-card, .credential-grid li {
+  background: #102b50;
+  border: 1px solid #ffffff26;
+  border-radius: 10px;
+  padding: 20px;
+  overflow-wrap: anywhere;
+}
+.info-card h3 { margin: 0 0 8px; font-size: 1.05rem; }
+.info-card p { margin: 0; color: var(--muted); }
+.info-card .schedule-time { font-size: 1.65rem; font-weight: 700; color: var(--white); }
+.credential-grid { padding: 0; list-style: none; }
+.credential-grid li { border-inline-start: 3px solid #a5c1f5; }
+.trainer-name { margin: 20px 0 0; font-size: 1.35rem; }
+.phone-link { color: #fff; font-weight: 700; font-size: 1.3rem; text-decoration-thickness: 1px; }
+@media (max-width: 600px) {
+  .info-grid, .credential-grid { grid-template-columns: 1fr; gap: 12px; }
+  .info-card, .credential-grid li { padding: 16px; }
+}
