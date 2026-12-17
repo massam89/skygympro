@@ -244,13 +244,23 @@
   <!-- Preload the hero photograph used by the local stylesheet. -->
   <link rel="preload" as="image" href="img/hero-bg.jpg" fetchpriority="high">
   <!-- Local stylesheet: no external CDN dependencies. -->
-  <link rel="stylesheet" href="css/skygym.css?v=5">
-  <script src="js/skygym.js?v=2" defer></script>
+  <link rel="stylesheet" href="css/skygym.css?v=6">
+  <script src="js/skygym.js?v=3" defer></script>
 </head>
 <body id="top">
   <header id="site-header">
     <div class="wrap header-inner">
-      <!-- Shared navigation for desktop and mobile. -->
+      <nav class="desktop-nav" aria-label="منوی اصلی">
+        <a class="nav" href="#top">صفحه اصلی</a>
+        <a class="nav" href="#about">درباره مجموعه</a>
+        <a class="nav" href="#services">خدمات</a>
+        <a class="nav" href="#classes">کلاس‌های ورزشی</a>
+        <a class="nav" href="#trainers">مربیان</a>
+        <a class="nav" href="#training">تمرین و مشاوره</a>
+        <a class="nav" href="#register">ثبت‌نام</a>
+        <a class="nav" href="#contact">تماس با ما</a>
+      </nav>
+      <!-- Mobile navigation disclosure. -->
       <details class="menu" id="site-menu">
         <summary class="menu-toggle" aria-label="منوی اصلی"><span class="menu-icon" aria-hidden="true"></span></summary>
         <nav class="site-nav" aria-label="منوی اصلی">
@@ -289,10 +299,9 @@
       <div class="wrap">
         <h2 id="services-title">خدمات ورزشی</h2>
         <p class="section-description">چهار زمینه تمرینی برای ارتقای آمادگی جسمانی، مهارت‌های رزمی و کیفیت حرکت؛ متناسب با سطح و هدف ورزشی شما.</p>
-        <!-- Replace the sample photographs with official service photos when available. -->
         <div class="service-grid">
           <article class="service-card">
-            <img src="img/classes/classes-6.jpg" width="370" height="255" alt="تمرین قدرتی با وزنه" loading="lazy" decoding="async">
+            <img src="img/classes/martial-functional.webp" width="640" height="640" alt="تمرین فانکشنال رزمی با بتل روپ در سالن تمرین بوکس" loading="lazy" decoding="async">
             <h3>فانکشنال رزمی</h3>
           </article>
           <article class="service-card">
@@ -308,7 +317,6 @@
             <h3>انعطاف و آمادگی جسمانی</h3>
           </article>
         </div>
-        <p class="sample-note">تصاویر نمونه هستند.</p>
       </div>
     </section>
     <section class="section-shell" id="classes" aria-labelledby="classes-title">

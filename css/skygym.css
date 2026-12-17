@@ -89,7 +89,11 @@ header.is-hidden {
   direction: ltr;
 }
 
-/* Navigation disclosure (desktop and mobile) */
+/* Desktop navigation and mobile disclosure */
+.desktop-nav {
+  display: none;
+}
+
 .menu {
   position: relative;
   flex: none;
@@ -174,6 +178,30 @@ header.is-hidden {
 
 .nav:focus-visible {
   outline-offset: -3px;
+}
+
+@media (min-width: 1024px) {
+  .menu {
+    display: none;
+  }
+
+  .desktop-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .desktop-nav .nav {
+    padding: 8px 7px;
+    font-size: .86rem;
+    white-space: nowrap;
+  }
+
+  .brand {
+    flex: none;
+  }
 }
 
 /* Content sections */
@@ -306,8 +334,7 @@ header.is-hidden {
   padding: 18px;
 }
 
-.section-preview figcaption,
-.sample-note {
+.section-preview figcaption {
   margin: 8px 0 0;
   color: var(--muted);
   font-size: .8rem;

@@ -2,6 +2,7 @@
   const header = document.getElementById('site-header');
   const menu = document.getElementById('site-menu');
   const toggle = menu.querySelector('summary');
+  const desktop = window.matchMedia('(min-width: 1024px)');
   // Reveal the header after scrolling has stopped for this long.
   const idleDelay = 300;
   let idleTimer;
@@ -43,7 +44,11 @@
   document.addEventListener('click', event => {
     if (menu.open && !menu.contains(event.target)) menu.open = false;
   });
-  menu.querySelectorAll('a').forEach(link => {
+  desktop.addEventListener('change', event => {
+    if (event.matches) menu.open = false;
+    keepHeaderVisible();
+  });
+  header.querySelectorAll('nav a').forEach(link => {
     link.addEventListener('click', () => {
       const target = document.getElementById(link.hash.slice(1));
       const keyboard = link.matches(':focus-visible');
