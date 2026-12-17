@@ -14,62 +14,37 @@
   <meta property="og:description" content="وب‌سایت رسمی مجموعه ورزشی اسکای جیم">
   <meta property="og:url" content="https://skygympro.com/">
   <meta property="og:image" content="https://skygympro.com/img/sky-gym-logo.webp">
-  <style>
-    :root{color-scheme:dark;--navy:#082759;--ink:#07182f;--muted:#c3d2e7;--white:#fff}
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{margin:0;font:1rem/1.85 Tahoma,Arial,sans-serif;background:var(--ink);color:var(--white)}
-    a{color:inherit}a:focus-visible{outline:3px solid #a7c7ff;outline-offset:5px}
-    .wrap{width:min(1120px,calc(100% - 40px));margin-inline:auto}
-    header{background:#07182f;border-bottom:1px solid #ffffff20}
-    .header-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:84px}
-    .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-    .brand img{width:53px;height:53px;border-radius:50%;object-fit:contain;background:#fff}
-    .brand strong{display:block;font-size:1.13rem;line-height:1.5}
-    .brand small{display:block;color:var(--muted);font:700 .7rem/1.4 Arial,sans-serif;letter-spacing:2px;direction:ltr}
-    .site-nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px 18px}
-    .nav{font-size:.9rem;color:var(--muted);text-decoration:none}
-    .nav:hover{color:var(--white)}
-    .section-shell{padding:48px 0;border-top:1px solid #ffffff20;scroll-margin-top:16px}
-    .section-shell:nth-of-type(even){background:#0b2448}
-    .section-shell h2{margin:0;padding-inline-start:16px;border-inline-start:3px solid #a5c1f5;font-size:clamp(1.3rem,3vw,1.8rem);line-height:1.55}
-    @media(max-width:850px){.header-inner{flex-wrap:wrap;padding-block:14px;gap:14px}.site-nav{justify-content:flex-start;flex-basis:100%}}
-    @media(max-width:600px){.section-shell{padding:32px 0}.site-nav{gap:7px 14px}}
-    .hero{position:relative;isolation:isolate;display:grid;align-items:center;min-height:clamp(460px,72vh,720px);overflow:hidden;background:var(--navy)}
-    .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(270deg,#07182ff5 0%,#07182fd9 38%,#07182f4d 100%),url("img/hero-bg.jpg") center/cover no-repeat}
-    .hero-inner{padding-block:76px}
-    .hero-content{max-width:620px}
-    .accent{width:54px;height:4px;background:#a5c1f5;margin-bottom:24px;border-radius:4px}
-    .hero h1{font-size:clamp(2.7rem,8vw,5.3rem);line-height:1.35;margin:0 0 16px;font-weight:900}
-    .hero p{font-size:clamp(1.05rem,2.4vw,1.35rem);color:#e2ebfb;margin:0}
-    .intro{background:#0b2448;border-top:1px solid #ffffff20;padding:42px 0}
-    .intro-inner{display:flex;align-items:center;gap:24px}
-    .intro img{width:96px;height:96px;border-radius:50%;object-fit:contain;background:#fff;flex:none}
-    .intro h2{font-size:1.35rem;margin:0 0 6px}
-    .intro p{margin:0;color:var(--muted)}
-    footer{padding:21px 0;font-size:.8rem;color:var(--muted)}
-    .footer-inner{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-    @media(max-width:600px){.wrap{width:calc(100% - 32px)}.header-inner{min-height:74px}.hero::before{background:linear-gradient(270deg,#07182fe6,#07182f95),url("img/hero-bg.jpg") center/cover no-repeat}.hero-inner{padding-block:56px}.intro-inner{gap:16px}.intro img{width:70px;height:70px}.nav{font-size:.8rem}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-  </style>
+  <!-- Local stylesheet: no external CDN dependencies. -->
+  <link rel="stylesheet" href="css/skygym.css">
+  <script src="js/skygym.js" defer></script>
 </head>
-<body>
-  <header id="top">
+<body id="top">
+  <header id="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="#top" aria-label="صفحه اصلی اسکای جیم">
         <img src="img/sky-gym-logo.webp" width="53" height="53" alt="">
         <span><strong>اسکای جیم</strong><small lang="en">SKY GYM</small></span>
       </a>
-      <nav class="site-nav" aria-label="منوی اصلی">
-        <a class="nav" href="#about">درباره مجموعه</a>
-        <a class="nav" href="#services">خدمات</a>
-        <a class="nav" href="#classes">کلاس‌های ورزشی</a>
-        <a class="nav" href="#trainers">مربیان</a>
-        <a class="nav" href="#membership">تعرفه‌ها و عضویت</a>
-        <a class="nav" href="#blog">وبلاگ</a>
-        <a class="nav" href="#gallery">گالری تصاویر</a>
-        <a class="nav" href="#contact">تماس با ما</a>
-      </nav>
+      <!-- Shared navigation for desktop and mobile. -->
+      <details class="menu" id="site-menu">
+        <summary class="menu-toggle" aria-label="منوی اصلی"><span class="menu-icon" aria-hidden="true"></span></summary>
+        <nav class="site-nav" aria-label="منوی اصلی">
+          <a class="nav" href="#top">صفحه اصلی</a>
+          <a class="nav" href="#about">درباره مجموعه</a>
+          <a class="nav" href="#services">خدمات</a>
+          <a class="nav" href="#classes">کلاس‌های ورزشی</a>
+          <a class="nav" href="#trainers">مربیان</a>
+          <a class="nav" href="#testimonials">داستان‌های موفقیت</a>
+          <a class="nav" href="#training">تمرین و مشاوره</a>
+          <a class="nav" href="#membership">تعرفه‌ها و عضویت</a>
+          <a class="nav" href="#register">ثبت‌نام</a>
+          <a class="nav" href="#blog">وبلاگ</a>
+          <a class="nav" href="#trial">جلسه آزمایشی</a>
+          <a class="nav" href="#gallery">گالری تصاویر</a>
+          <a class="nav" href="#contact">تماس با ما</a>
+          <a class="nav" href="#newsletter">خبرنامه</a>
+        </nav>
+      </details>
     </div>
   </header>
   <main>
