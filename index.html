@@ -27,7 +27,14 @@
     .brand img{width:53px;height:53px;border-radius:50%;object-fit:contain;background:#fff}
     .brand strong{display:block;font-size:1.13rem;line-height:1.5}
     .brand small{display:block;color:var(--muted);font:700 .7rem/1.4 Arial,sans-serif;letter-spacing:2px;direction:ltr}
+    .site-nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px 18px}
     .nav{font-size:.9rem;color:var(--muted);text-decoration:none}
+    .nav:hover{color:var(--white)}
+    .section-shell{padding:48px 0;border-top:1px solid #ffffff20;scroll-margin-top:16px}
+    .section-shell:nth-of-type(even){background:#0b2448}
+    .section-shell h2{margin:0;padding-inline-start:16px;border-inline-start:3px solid #a5c1f5;font-size:clamp(1.3rem,3vw,1.8rem);line-height:1.55}
+    @media(max-width:850px){.header-inner{flex-wrap:wrap;padding-block:14px;gap:14px}.site-nav{justify-content:flex-start;flex-basis:100%}}
+    @media(max-width:600px){.section-shell{padding:32px 0}.site-nav{gap:7px 14px}}
     .hero{position:relative;isolation:isolate;display:grid;align-items:center;min-height:clamp(460px,72vh,720px);overflow:hidden;background:var(--navy)}
     .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(270deg,#07182ff5 0%,#07182fd9 38%,#07182f4d 100%),url("img/hero-bg.jpg") center/cover no-repeat}
     .hero-inner{padding-block:76px}
@@ -53,7 +60,16 @@
         <img src="img/sky-gym-logo.webp" width="53" height="53" alt="">
         <span><strong>اسکای جیم</strong><small lang="en">SKY GYM</small></span>
       </a>
-      <nav aria-label="منوی اصلی"><a class="nav" href="#about">درباره مجموعه</a></nav>
+      <nav class="site-nav" aria-label="منوی اصلی">
+        <a class="nav" href="#about">درباره مجموعه</a>
+        <a class="nav" href="#services">خدمات</a>
+        <a class="nav" href="#classes">کلاس‌های ورزشی</a>
+        <a class="nav" href="#trainers">مربیان</a>
+        <a class="nav" href="#membership">تعرفه‌ها و عضویت</a>
+        <a class="nav" href="#blog">وبلاگ</a>
+        <a class="nav" href="#gallery">گالری تصاویر</a>
+        <a class="nav" href="#contact">تماس با ما</a>
+      </nav>
     </div>
   </header>
   <main>
@@ -68,6 +84,78 @@
       <div class="wrap intro-inner">
         <img src="img/sky-gym-logo.webp" width="96" height="96" alt="نشان اسکای جیم" loading="lazy" decoding="async">
         <div><h2 id="about-title">درباره اسکای جیم</h2><p>به وب‌سایت مجموعه ورزشی اسکای جیم خوش آمدید.</p></div>
+      </div>
+    </section>
+    <section class="section-shell" id="services" aria-labelledby="services-title">
+      <div class="wrap">
+        <h2 id="services-title">خدمات</h2>
+        <!-- محتوای این بخش در مرحله بعد اضافه می‌شود. -->
+      </div>
+    </section>
+    <section class="section-shell" id="classes" aria-labelledby="classes-title">
+      <div class="wrap">
+        <h2 id="classes-title">کلاس‌های ورزشی</h2>
+        <!-- محتوای این بخش در مرحله بعد اضافه می‌شود. -->
+      </div>
+    </section>
+    <section class="section-shell" id="trainers" aria-labelledby="trainers-title">
+      <div class="wrap">
+        <h2 id="trainers-title">مربیان</h2>
+        <!-- محتوای این بخش در مرحله بعد اضافه می‌شود. -->
+      </div>
+    </section>
+    <section class="section-shell" id="testimonials" aria-labelledby="testimonials-title">
+      <div class="wrap">
+        <h2 id="testimonials-title">داستان‌های موفقیت</h2>
+        <!-- محتوای این بخش در مرحله بعد اضافه می‌شود. -->
+      </div>
+    </section>
+    <section class="section-shell" id="training" aria-labelledby="training-title">
+      <div class="wrap">
+        <h2 id="training-title">تمرین و مشاوره</h2>
+        <!-- محتوای این بخش در مرحله بعد اضافه می‌شود. -->
+      </div>
+    </section>
+    <section class="section-shell" id="membership" aria-labelledby="membership-title">
+      <div class="wrap">
+        <h2 id="membership-title">تعرفه‌ها و عضویت</h2>
+        <!-- محتوای این بخش در مرحله بعد اضافه می‌شود. -->
+      </div>
+    </section>
+    <section class="section-shell" id="register" aria-labelledby="register-title">
+      <div class="wrap">
+        <h2 id="register-title">ثبت‌نام</h2>
+        <!-- محتوای این بخش در مرحله بعد اضافه می‌شود. -->
+      </div>
+    </section>
+    <section class="section-shell" id="blog" aria-labelledby="blog-title">
+      <div class="wrap">
+        <h2 id="blog-title">وبلاگ</h2>
+        <!-- محتوای این بخش در مرحله بعد اضافه می‌شود. -->
+      </div>
+    </section>
+    <section class="section-shell" id="trial" aria-labelledby="trial-title">
+      <div class="wrap">
+        <h2 id="trial-title">جلسه آزمایشی</h2>
+        <!-- محتوای این بخش در مرحله بعد اضافه می‌شود. -->
+      </div>
+    </section>
+    <section class="section-shell" id="gallery" aria-labelledby="gallery-title">
+      <div class="wrap">
+        <h2 id="gallery-title">گالری تصاویر</h2>
+        <!-- محتوای این بخش در مرحله بعد اضافه می‌شود. -->
+      </div>
+    </section>
+    <section class="section-shell" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <h2 id="contact-title">تماس با ما</h2>
+        <!-- محتوای این بخش در مرحله بعد اضافه می‌شود. -->
+      </div>
+    </section>
+    <section class="section-shell" id="newsletter" aria-labelledby="newsletter-title">
+      <div class="wrap">
+        <h2 id="newsletter-title">خبرنامه</h2>
+        <!-- محتوای این بخش در مرحله بعد اضافه می‌شود. -->
       </div>
     </section>
   </main>
