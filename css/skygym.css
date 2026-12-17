@@ -140,7 +140,7 @@ header.is-hidden {
 
 .site-nav {
   position: absolute;
-  left: 0;
+  right: 0;
   top: calc(100% + 10px);
   width: min(280px,calc(100vw - 32px));
   max-height: calc(100vh - 100px);

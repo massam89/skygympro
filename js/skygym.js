@@ -2,8 +2,8 @@
   const header = document.getElementById('site-header');
   const menu = document.getElementById('site-menu');
   const toggle = menu.querySelector('summary');
-  // Hide the header only after scrolling has stopped for this long.
-  const idleDelay = 2200;
+  // Reveal the header after scrolling has stopped for this long.
+  const idleDelay = 300;
   let idleTimer;
 
   function reveal() {
@@ -15,36 +15,31 @@
     return header.contains(active) && active.matches(':focus-visible');
   }
 
-  function scheduleHide() {
+  function keepHeaderVisible() {
     clearTimeout(idleTimer);
-    if (window.scrollY <= 16 || menu.open || hasKeyboardFocus()) return;
-    idleTimer = setTimeout(() => {
-      if (window.scrollY > 16 && !menu.open && !hasKeyboardFocus()) {
-        header.classList.add('is-hidden');
-      }
-    }, idleDelay);
+    reveal();
   }
 
+  // Hide while scrolling in either direction, then reveal after a short pause.
   function onScroll() {
-    reveal();
-    scheduleHide();
+    clearTimeout(idleTimer);
+
+    // Keep navigation accessible at the top and during menu interaction.
+    if (window.scrollY <= 16 || menu.open || hasKeyboardFocus()) {
+      reveal();
+      return;
+    }
+
+    header.classList.add('is-hidden');
+    idleTimer = setTimeout(reveal, idleDelay);
   }
 
-  // Scrolling in either direction immediately reveals the header.
   window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('wheel', onScroll, { passive: true });
-  window.addEventListener('touchmove', onScroll, { passive: true });
-  window.addEventListener('pageshow', onScroll);
-  header.addEventListener('focusin', () => {
-    reveal();
-    scheduleHide();
-  });
-  header.addEventListener('focusout', () => setTimeout(scheduleHide, 0));
+  window.addEventListener('pageshow', keepHeaderVisible);
+  header.addEventListener('focusin', keepHeaderVisible);
+
   // Keep the header open while users interact with navigation.
-  menu.addEventListener('toggle', () => {
-    reveal();
-    scheduleHide();
-  });
+  menu.addEventListener('toggle', keepHeaderVisible);
   document.addEventListener('click', event => {
     if (menu.open && !menu.contains(event.target)) menu.open = false;
   });
@@ -59,7 +54,7 @@
       } else {
         link.blur();
       }
-      scheduleHide();
+      keepHeaderVisible();
     });
   });
   document.addEventListener('keydown', event => {
@@ -68,5 +63,5 @@
       toggle.focus();
     }
   });
-  onScroll();
+  keepHeaderVisible();
 })();
