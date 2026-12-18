@@ -456,30 +456,39 @@ footer {
   gap: 24px;
 }
 
-.footer-instagram {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  max-width: 100%;
-  min-height: 64px;
-  padding: 9px 17px;
+.footer-social {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+.footer-social-link {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  width: 100px;
+  min-height: 86px;
+  padding: 10px 8px;
   border: 1px solid #a5c1f555;
   border-radius: 12px;
   background: #102b50;
   color: var(--white);
+  font-size: .85rem;
+  font-weight: 700;
+  line-height: 1.5;
   text-decoration: none;
   transition: background .2s ease, border-color .2s ease;
 }
 
-.footer-instagram:hover, .footer-instagram:focus-visible {
+.footer-social-link:hover, .footer-social-link:focus-visible {
   background: #17365d;
   border-color: #a5c1f5;
 }
 
-.footer-instagram-icon {
+.footer-social-icon {
   display: grid;
   place-items: center;
-  flex: none;
   width: 44px;
   height: 44px;
   border-radius: 10px;
@@ -487,22 +496,8 @@ footer {
   color: var(--navy);
 }
 
-.footer-instagram-label {
-  display: grid;
-  gap: 2px;
-  line-height: 1.5;
-  text-align: start;
-}
-
-.footer-instagram-label strong {
-  font-size: .95rem;
-  font-weight: 700;
-}
-
-.footer-instagram-label bdi {
-  color: var(--muted);
-  font-size: .82rem;
-  text-align: right;
+.contact-location {
+  margin-top: 24px;
 }
 
 .footer-meta {
@@ -523,7 +518,7 @@ footer {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .footer-instagram { transition: none; }
+  .footer-social-link { transition: none; }
 }
 
 /* Small-screen layout overrides */
@@ -600,7 +595,6 @@ footer {
 .credential-grid { padding: 0; list-style: none; }
 .credential-grid li { border-inline-start: 3px solid #a5c1f5; }
 .trainer-name { margin: 20px 0 0; font-size: 1.35rem; }
-.phone-link { color: #fff; font-weight: 700; font-size: 1.3rem; text-decoration-thickness: 1px; }
 @media (max-width: 600px) {
   .info-grid, .credential-grid { grid-template-columns: 1fr; gap: 12px; }
   .info-card, .credential-grid li { padding: 16px; }
