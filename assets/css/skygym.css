@@ -1,7 +1,7 @@
-/* Vazirmatn variable webfont, self-hosted; SIL OFL 1.1 */
+/* Vazirmatn variable webfont, Arabic and basic Latin subset; SIL OFL 1.1 */
 @font-face {
   font-family: Vazirmatn;
-  src: url("../fonts/Vazirmatn-Variable.woff2") format("woff2");
+  src: url("../fonts/Vazirmatn-FA-Latin.woff2") format("woff2");
   font-style: normal;
   font-weight: 100 900;
   font-display: swap;
