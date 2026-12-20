@@ -81,7 +81,7 @@ header.is-hidden {
   height: 53px;
   border-radius: 50%;
   object-fit: contain;
-  background: #fff;
+  background: transparent;
 }
 
 .brand strong {
@@ -427,7 +427,7 @@ header.is-hidden {
   height: 96px;
   border-radius: 50%;
   object-fit: contain;
-  background: #fff;
+  background: transparent;
   flex: none;
 }
 
