@@ -70,3 +70,67 @@
   });
   keepHeaderVisible();
 })();
+
+/* Animate native disclosures without losing keyboard support or no-JS fallback. */
+(() => {
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll('.faq-item').forEach(item => {
+    const summary = item.querySelector('summary');
+    const answer = item.querySelector('.faq-answer');
+    if (!summary || !answer || typeof item.animate !== 'function') return;
+    let animation = null;
+    let targetOpen = item.open;
+
+    function settle() {
+      item.open = targetOpen;
+      item.style.height = '';
+      item.style.overflow = '';
+      summary.setAttribute('aria-expanded', String(targetOpen));
+    }
+
+    summary.addEventListener('click', event => {
+      event.preventDefault();
+      const startHeight = item.getBoundingClientRect().height;
+      targetOpen = animation ? !targetOpen : !item.open;
+      if (animation) {
+        animation.cancel();
+        animation = null;
+      }
+      if (reducedMotion.matches) {
+        settle();
+        return;
+      }
+      // The content remains rendered during a close animation.
+      item.style.height = `${startHeight}px`;
+      item.style.overflow = 'hidden';
+      item.open = true;
+      summary.setAttribute('aria-expanded', String(targetOpen));
+      const style = getComputedStyle(item);
+      const borders = parseFloat(style.borderTopWidth) + parseFloat(style.borderBottomWidth);
+      const endHeight = summary.getBoundingClientRect().height + borders +
+        (targetOpen ? answer.getBoundingClientRect().height : 0);
+      animation = item.animate(
+        [{ height: `${startHeight}px` }, { height: `${endHeight}px` }],
+        { duration: 280, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'both' }
+      );
+      const current = animation;
+      current.onfinish = () => {
+        if (animation !== current) return;
+        settle();
+        current.cancel();
+        animation = null;
+      };
+    });
+
+    // Resizing or changing motion preferences must never leave clipped answers.
+    function finishPending() {
+      if (!animation) return;
+      animation.cancel();
+      animation = null;
+      settle();
+    }
+    window.addEventListener('resize', finishPending, { passive: true });
+    reducedMotion.addEventListener('change', finishPending);
+  });
+})();
+
