@@ -268,7 +268,7 @@ header.is-hidden {
 /* Service cards: responsive layout with readable image captions. */
 .service-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
   margin-top: 24px;
 }
@@ -598,4 +598,25 @@ footer {
 @media (max-width: 600px) {
   .info-grid, .credential-grid { grid-template-columns: 1fr; gap: 12px; }
   .info-card, .credential-grid li { padding: 16px; }
+}
+
+/* Coach portrait: reserve its full frame to prevent layout shift. */
+.trainer-profile { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 32px; align-items: start; margin-top: 24px; }
+.trainer-photo { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 12px; border: 1px solid #ffffff30; }
+.trainer-details { min-width: 0; }
+.trainer-details .trainer-name { margin-top: 0; }
+.trainer-details .credential-grid { margin-bottom: 0; }
+.service-card-boxing h3 { bottom: 76px; }
+.service-card-boxing p { position: absolute; z-index: 1; inset-inline: 16px; bottom: 16px; margin: 0; color: #e2ebfb; font-size: .9rem; line-height: 1.8; }
+@media (max-width: 860px) {
+  .trainer-profile { grid-template-columns: 260px minmax(0, 1fr); gap: 24px; }
+  .trainer-details .credential-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .trainer-profile { grid-template-columns: 1fr; gap: 24px; }
+  .trainer-photo { max-width: 360px; margin-inline: auto; }
+}
+@media (max-width: 420px) {
+  .service-card-boxing h3 { bottom: 90px; }
+  .service-card-boxing p { inset-inline: 10px; font-size: .85rem; }
 }
