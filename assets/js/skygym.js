@@ -134,3 +134,41 @@
   });
 })();
 
+
+/* Show only after leaving the first screen; respect reduced-motion preferences. */
+(() => {
+  const button = document.querySelector('.back-to-top');
+  if (!button) return;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let pending = false;
+
+  function updateVisibility() {
+    button.hidden = window.scrollY < 500;
+    pending = false;
+  }
+
+  window.addEventListener('scroll', () => {
+    if (pending) return;
+    pending = true;
+    window.requestAnimationFrame(updateVisibility);
+  }, { passive: true });
+  window.addEventListener('pageshow', updateVisibility);
+
+  button.addEventListener('click', () => {
+    // Move keyboard focus out of the control before it becomes hidden again.
+    if (button.matches(':focus-visible')) {
+      const heading = document.querySelector('main h1');
+      if (heading) {
+        if (!heading.hasAttribute('tabindex')) {
+          heading.setAttribute('tabindex', '-1');
+          heading.addEventListener('blur', () => heading.removeAttribute('tabindex'), { once: true });
+        }
+        heading.focus({ preventScroll: true });
+      }
+    } else {
+      button.blur();
+    }
+    window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+  });
+  updateVisibility();
+})();
