@@ -135,21 +135,25 @@ header.is-hidden {
 
 .menu-icon {
   width: 24px;
-  height: 18px;
+  height: 2px;
   position: relative;
   display: block;
-  border-block: 2px solid currentColor;
+  background: currentColor;
+  transition: background .2s ease;
 }
-
-.menu-icon::before {
+.menu-icon::before, .menu-icon::after {
   content: "";
   position: absolute;
   inset-inline: 0;
-  top: 50%;
   height: 2px;
   background: currentColor;
-  transform: translateY(-50%);
+  transition: transform .2s ease;
 }
+.menu-icon::before { top: -7px; }
+.menu-icon::after { top: 7px; }
+.menu[open]:not([data-expanded="false"]) .menu-icon { background: transparent; }
+.menu[open]:not([data-expanded="false"]) .menu-icon::before { transform: translateY(7px) rotate(45deg); }
+.menu[open]:not([data-expanded="false"]) .menu-icon::after { transform: translateY(-7px) rotate(-45deg); }
 
 .site-nav {
   position: absolute;
@@ -650,7 +654,7 @@ footer {
 /* Smooth disclosure icon; height animation is handled by native Web Animations. */
 .faq-item summary { display: flex; align-items: center; justify-content: space-between; gap: 18px; list-style: none; }
 .faq-item summary::-webkit-details-marker { display: none; }
-.faq-item summary::after { content: '+'; flex: none; font: 400 1.5rem/1 Arial,sans-serif; color: #b7d1ff; transition: transform .28s ease; }
+.faq-item summary::after { content: '+'; flex: none; font: 400 1.5rem/1 Arial,sans-serif; color: #b7d1ff; transition: transform .24s cubic-bezier(.2,.7,.2,1); }
 .faq-item summary[aria-expanded="true"]::after, .faq-item[open] summary:not([aria-expanded="false"])::after { transform: rotate(45deg); }
 .article-figure { margin: 30px 0; }
 .article-figure img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; background: #102b50; }
@@ -726,3 +730,10 @@ footer {
 
 /* Keep footer credits clear of the fixed shortcuts at the end of the page. */
 footer { padding-bottom: max(88px, calc(68px + env(safe-area-inset-bottom))); }
+
+/* Avoid scroll anchoring inside expanding answers; motion remains optional. */
+.faq-list { overflow-anchor: none; }
+.site-nav { transform-origin: top right; }
+@media (prefers-reduced-motion: reduce) {
+  .menu-icon, .menu-icon::before, .menu-icon::after { transition: none; }
+}

@@ -1,36 +1,149 @@
+/* Native details stay usable without JavaScript; one controller handles reversals. */
 (() => {
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const controllers = [];
+
+  function disclosure(item, content, floating = false) {
+    const summary = item.querySelector('summary');
+    if (!summary || !content) return null;
+    let animation = null;
+    let expanded = item.open;
+    let contentWidth = 0;
+    let contentHeight = 0;
+
+    function sync() {
+      summary.setAttribute('aria-expanded', String(expanded));
+      item.dataset.expanded = String(expanded);
+      // Native closed details handle focus themselves and remain find-in-page searchable.
+      content.inert = !expanded && item.open;
+    }
+
+    function finish() {
+      const current = animation;
+      animation = null;
+      if (current) current.cancel();
+      item.open = expanded;
+      item.style.height = '';
+      item.style.overflow = '';
+      sync();
+    }
+
+    function setOpen(next, immediate = false) {
+      if (next === expanded && !animation && item.open === next) return;
+      const wasOpen = item.open;
+      // Read the displayed frame before cancelling, so rapid clicks reverse smoothly.
+      const startHeight = item.getBoundingClientRect().height;
+      const startStyle = floating && wasOpen ? getComputedStyle(content) : null;
+      const startOpacity = startStyle ? startStyle.opacity : '0';
+      const startTransform = startStyle ? startStyle.transform : 'translateY(-8px) scale(.98)';
+      const previous = animation;
+      animation = null;
+      if (previous) previous.cancel();
+      expanded = next;
+      if (!next && content.contains(document.activeElement)) {
+        summary.focus({ preventScroll: true });
+      }
+      sync();
+      if (immediate || reducedMotion.matches || typeof item.animate !== 'function') {
+        finish();
+        return;
+      }
+
+      // Keep native content rendered until the closing animation actually ends.
+      item.open = true;
+      item.style.height = '';
+      item.style.overflow = '';
+      let frames;
+      let element;
+      if (floating) {
+        element = content;
+        frames = [
+          { opacity: startOpacity, transform: startTransform },
+          { opacity: next ? 1 : 0, transform: next ? 'translateY(0) scale(1)' : 'translateY(-8px) scale(.98)' }
+        ];
+      } else {
+        const style = getComputedStyle(item);
+        const closedHeight = summary.getBoundingClientRect().height +
+          parseFloat(style.borderTopWidth) + parseFloat(style.borderBottomWidth) +
+          parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
+        const endHeight = next ? item.getBoundingClientRect().height : closedHeight;
+        item.style.height = startHeight + 'px';
+        item.style.overflow = 'hidden';
+        element = item;
+        frames = [{ height: startHeight + 'px' }, { height: endHeight + 'px' }];
+      }
+      const contentRect = content.getBoundingClientRect();
+      contentWidth = contentRect.width;
+      contentHeight = contentRect.height;
+      const current = element.animate(frames, {
+        duration: floating ? 200 : 240,
+        easing: 'cubic-bezier(.2,.7,.2,1)',
+        fill: 'both'
+      });
+      animation = current;
+      current.onfinish = () => {
+        if (animation === current) finish();
+      };
+    }
+
+    summary.addEventListener('click', event => {
+      event.preventDefault();
+      setOpen(!expanded);
+    });
+    // Browser find-in-page can open a disclosure without clicking its summary.
+    item.addEventListener('toggle', () => {
+      if (animation) return;
+      expanded = item.open;
+      sync();
+    });
+    if (!floating && typeof ResizeObserver === 'function') {
+      new ResizeObserver(() => {
+        const rect = content.getBoundingClientRect();
+        if (animation && (Math.abs(rect.width - contentWidth) > 1 ||
+            Math.abs(rect.height - contentHeight) > 1)) finish();
+      }).observe(content);
+    }
+    sync();
+    const controller = { setOpen, finish };
+    controllers.push(controller);
+    return controller;
+  }
+
   const header = document.getElementById('site-header');
   const menu = document.getElementById('site-menu');
+  const menuPanel = menu && menu.querySelector('.site-nav');
+  const menuController = menu && disclosure(menu, menuPanel, true);
+  document.querySelectorAll('.faq-item').forEach(item => {
+    disclosure(item, item.querySelector('.faq-answer'));
+  });
+  const finishAnimations = () => controllers.forEach(controller => controller.finish());
+  window.addEventListener('resize', finishAnimations, { passive: true });
+  reducedMotion.addEventListener('change', finishAnimations);
+  window.addEventListener('pageshow', finishAnimations);
+
+  if (!header || !menu || !menuController) return;
   const toggle = menu.querySelector('summary');
   const desktop = window.matchMedia('(min-width: 768px), (min-width: 600px) and (hover: hover) and (pointer: fine)');
-  // Reveal the header after scrolling has stopped for this long.
   const idleDelay = 300;
   let idleTimer;
 
   function reveal() {
     header.classList.remove('is-hidden');
   }
-
-  function hasKeyboardFocus() {
-    const active = document.activeElement;
-    return header.contains(active) && active.matches(':focus-visible');
-  }
-
   function keepHeaderVisible() {
     clearTimeout(idleTimer);
     reveal();
   }
-
-  // Hide while scrolling in either direction, then reveal after a short pause.
+  function hasKeyboardFocus() {
+    const active = document.activeElement;
+    return header.contains(active) && active.matches(':focus-visible');
+  }
   function onScroll() {
     clearTimeout(idleTimer);
-
-    // Keep navigation accessible at the top and during menu interaction.
     if (window.scrollY <= 16 || menu.open || hasKeyboardFocus()) {
       reveal();
       return;
     }
-
     header.classList.add('is-hidden');
     idleTimer = setTimeout(reveal, idleDelay);
   }
@@ -38,21 +151,19 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('pageshow', keepHeaderVisible);
   header.addEventListener('focusin', keepHeaderVisible);
-
-  // Keep the header open while users interact with navigation.
   menu.addEventListener('toggle', keepHeaderVisible);
   document.addEventListener('click', event => {
-    if (menu.open && !menu.contains(event.target)) menu.open = false;
+    if (menu.open && !menu.contains(event.target)) menuController.setOpen(false);
   });
   desktop.addEventListener('change', event => {
-    if (event.matches) menu.open = false;
+    if (event.matches) menuController.setOpen(false, true);
     keepHeaderVisible();
   });
   header.querySelectorAll('nav a').forEach(link => {
     link.addEventListener('click', () => {
       const target = document.getElementById(link.hash.slice(1));
       const keyboard = link.matches(':focus-visible');
-      menu.open = false;
+      menuController.setOpen(false);
       if (keyboard && target) {
         target.setAttribute('tabindex', '-1');
         target.focus({ preventScroll: true });
@@ -64,76 +175,12 @@
   });
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && menu.open) {
-      menu.open = false;
-      toggle.focus();
+      menuController.setOpen(false);
+      toggle.focus({ preventScroll: true });
     }
   });
   keepHeaderVisible();
 })();
-
-/* Animate native disclosures without losing keyboard support or no-JS fallback. */
-(() => {
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  document.querySelectorAll('.faq-item').forEach(item => {
-    const summary = item.querySelector('summary');
-    const answer = item.querySelector('.faq-answer');
-    if (!summary || !answer || typeof item.animate !== 'function') return;
-    let animation = null;
-    let targetOpen = item.open;
-
-    function settle() {
-      item.open = targetOpen;
-      item.style.height = '';
-      item.style.overflow = '';
-      summary.setAttribute('aria-expanded', String(targetOpen));
-    }
-
-    summary.addEventListener('click', event => {
-      event.preventDefault();
-      const startHeight = item.getBoundingClientRect().height;
-      targetOpen = animation ? !targetOpen : !item.open;
-      if (animation) {
-        animation.cancel();
-        animation = null;
-      }
-      if (reducedMotion.matches) {
-        settle();
-        return;
-      }
-      // The content remains rendered during a close animation.
-      item.style.height = `${startHeight}px`;
-      item.style.overflow = 'hidden';
-      item.open = true;
-      summary.setAttribute('aria-expanded', String(targetOpen));
-      const style = getComputedStyle(item);
-      const borders = parseFloat(style.borderTopWidth) + parseFloat(style.borderBottomWidth);
-      const endHeight = summary.getBoundingClientRect().height + borders +
-        (targetOpen ? answer.getBoundingClientRect().height : 0);
-      animation = item.animate(
-        [{ height: `${startHeight}px` }, { height: `${endHeight}px` }],
-        { duration: 280, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'both' }
-      );
-      const current = animation;
-      current.onfinish = () => {
-        if (animation !== current) return;
-        settle();
-        current.cancel();
-        animation = null;
-      };
-    });
-
-    // Resizing or changing motion preferences must never leave clipped answers.
-    function finishPending() {
-      if (!animation) return;
-      animation.cancel();
-      animation = null;
-      settle();
-    }
-    window.addEventListener('resize', finishPending, { passive: true });
-    reducedMotion.addEventListener('change', finishPending);
-  });
-})();
-
 
 /* Show only after leaving the first screen; respect reduced-motion preferences. */
 (() => {
