@@ -685,12 +685,44 @@ footer {
   padding: 0;
   border: 1px solid #a7c7ff;
   border-radius: 50%;
-  background: var(--navy);
+  background: rgb(8 39 89 / 65%);
+  backdrop-filter: blur(8px);
   color: var(--white);
-  box-shadow: 0 4px 16px #0005;
+  box-shadow: 0 4px 16px #0003;
   cursor: pointer;
 }
 .back-to-top[hidden] { display: none; }
 .back-to-top:hover { background: #17365d; }
 .back-to-top:focus-visible { outline: 3px solid #a7c7ff; outline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Independent glass contact tiles, kept horizontal opposite the return-to-top control. */
+.floating-contact {
+  position: fixed;
+  inset-inline-start: max(20px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 900;
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+}
+.floating-contact a {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid rgb(167 199 255 / 45%);
+  border-radius: 14px;
+  background: rgb(12 40 78 / 72%);
+  backdrop-filter: blur(12px);
+  color: #edf4ff;
+  text-decoration: none;
+  box-shadow: 0 5px 18px #0004, inset 0 1px 0 #ffffff18;
+  transition: background .18s ease, transform .18s ease;
+}
+.floating-contact a:hover { background: rgb(28 65 112 / 90%); transform: translateY(-2px); }
+.floating-contact a:focus-visible { outline: 3px solid #a7c7ff; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .floating-contact a { transition: none; } .floating-contact a:hover { transform: none; } }
+
+/* Keep footer credits clear of the fixed shortcuts at the end of the page. */
+footer { padding-bottom: max(88px, calc(68px + env(safe-area-inset-bottom))); }
